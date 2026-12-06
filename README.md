@@ -8,8 +8,8 @@
 | --- | --- |
 | Xcode 建置 | iPhone App、Watch App 和錶面小工具已通過實機與模擬器 SDK 的編譯與封裝檢查。 |
 | iPhone 實機 | 0.1 版已安裝並確認程序可執行。 |
-| Apple Watch 實機 | 0.1 版已安裝在 Apple Watch Series 10，並由 Xcode 開發工具成功啟動。Watch App 與小工具的開發簽署均已包含這支測試手錶。 |
-| 手錶功能 | 已實機確認 Watch App 能收到 iPhone 回覆並輕震。初版回放無聲，第二次建置改用 watchOS 文件指定的播放路由，並顯示錄音音量過低或實際播放裝置。握拳、鎖屏連線與修正後的回放仍待確認。 |
+| Apple Watch 實機 | 0.1（建置 2）已安裝並成功啟動於 Apple Watch Series 10。Watch App 與小工具的開發簽署均已包含這支測試手錶。 |
+| 手錶功能 | 已實機確認 Watch App 能收到 iPhone 回覆並輕震。使用者確認建置 2 的手錶錄音回放有聲。握拳啟動、錶面入口和 iPhone 鎖屏連線仍待實測。 |
 | 官方 ChatGPT | 官方 Voice 與內建寵物尚待接入。從手錶連聊兩輪後，在 Mac 官方側欄續問同一則原生聊天的驗收尚未完成。 |
 
 ## 安裝與驗證
