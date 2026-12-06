@@ -1,4 +1,5 @@
 import AppIntents
+import AVFAudio
 import SwiftUI
 
 @main
@@ -38,6 +39,7 @@ struct CheckView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var phone = PhoneCheck()
     @StateObject private var audio = WatchAudioCheck()
+    @State private var showsSpeakerTest = false
 
     var body: some View {
         ScrollView {
@@ -74,9 +76,20 @@ struct CheckView: View {
                 Text(audio.status)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                if audio.canStartRoundTrip {
+                    Button("喇叭測試音") { showsSpeakerTest = true }
+                }
             }
         }
         .navigationTitle("驗證")
+        .confirmationDialog("喇叭測試音", isPresented: $showsSpeakerTest) {
+            Button("手錶本機") { audio.testSpeaker() }
+            Button("經 iPhone 回傳") { audio.testSpeaker(using: phone.exchangeAudio) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)
+            .receive(on: RunLoop.main)) { _ in
+            audio.checkPlaybackRoute()
+        }
         .onChange(of: scenePhase) {
             if scenePhase == .background {
                 audio.stop()
