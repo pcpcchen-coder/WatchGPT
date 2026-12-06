@@ -25,7 +25,7 @@
 
 官方文件說明了 iPhone 開始 Voice 與鎖屏延續，以及前往新聊天時自動啟動 Voice。另一個已公開的「Open your dot」捷徑有通話模式，會開啟 ChatGPT 並要求驗證。這些文件還未建立自製 Watch App 在 iPhone 鎖定時啟動官方 Voice 並接管手錶雙向音訊的途徑。 [ChatGPT Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice) · [Open your dot 捷徑](https://learn.chatgpt.com/docs/dots/channels)
 
-已在實機 iPhone 的「捷徑」看到現有「Voice Mode」捷徑，編輯器確認其動作為「與 ChatGPT 語音對話」，使用預設模型。手錶鏡像與遠端啟動「捷徑」逾時，目前尚未確認此動作是否能在手錶執行。 [Apple Watch 捷徑說明](https://support.apple.com/zh-tw/guide/shortcuts/apd5888b0858/ios)
+已在實機 iPhone 確認現有「Voice Mode」捷徑包含「與 ChatGPT 語音對話」動作，使用預設模型。起初「顯示在 Apple Watch 上」關閉，iPhone 的 Apple Watch 資料夾也沒有這個捷徑。開啟並儲存後，已確認它出現在該資料夾，開啟時未看到相容性警告。手錶當時因鎖定且錶面顯示 iPhone 斷線，仍待確認手錶端同步、啟動與雙向音訊。 [Apple Watch 捷徑說明](https://support.apple.com/zh-tw/guide/shortcuts/apd5888b0858/ios)
 
 裝置驗收會在 iPhone 鎖定時從手錶啟動，確認收音和回覆都走手錶。完成兩輪與插話後，從 Mac 官方 ChatGPT 側欄打開同一則聊天，確認雙方四則訊息，再在原串打字追問第三句。本機錄音只用於播放測試。
 
