@@ -18,12 +18,18 @@ private struct PhoneCheckView: View {
     var body: some View {
         NavigationStack {
             Form {
+                PetPicker(connection: connection)
                 Section("手錶連線") {
                     Text(connection.status)
+                    if let petSyncError = connection.petSyncError {
+                        Text(petSyncError)
+                            .foregroundStyle(.secondary)
+                        Button("重新同步寵物", action: connection.syncSelection)
+                    }
                     Text("第一次請先開啟這個 App，再鎖定 iPhone，回到手錶點「測試 iPhone 連線」。")
                 }
                 Section("官方 ChatGPT") {
-                    Text("這個驗證版只測試手錶與 iPhone 連線、手錶收音與播放。正式語音與內建寵物仍待接入。")
+                    Text("這個驗證版支援選擇內建寵物、手錶連線、錄音及播放。正式語音仍待接入。")
                 }
             }
             .navigationTitle("AppleWatchGPT")
@@ -32,7 +38,12 @@ private struct PhoneCheckView: View {
 }
 
 final class PhoneConnection: NSObject, ObservableObject, UIApplicationDelegate, WCSessionDelegate {
+    private static let selectionKey = "selectedBuiltinPet"
     @Published private(set) var status = "正在啟用手錶連線…"
+    @Published private(set) var selection = PetSelection.decode(
+        UserDefaults.standard.data(forKey: PhoneConnection.selectionKey)
+    )
+    @Published private(set) var petSyncError: String?
 
     func application(
         _ application: UIApplication,
@@ -45,6 +56,24 @@ final class PhoneConnection: NSObject, ObservableObject, UIApplicationDelegate, 
         WCSession.default.delegate = self
         WCSession.default.activate()
         return true
+    }
+
+    func select(_ selection: PetSelection) throws {
+        let data = try selection.encoded()
+        UserDefaults.standard.set(data, forKey: Self.selectionKey)
+        self.selection = selection
+        syncSelection()
+    }
+
+    func syncSelection() {
+        guard let selection, WCSession.isSupported(),
+              WCSession.default.activationState == .activated else { return }
+        do {
+            try WCSession.default.updateApplicationContext([PetSelection.contextKey: selection.encoded()])
+            petSyncError = nil
+        } catch {
+            petSyncError = "無法同步寵物：\(error.localizedDescription)"
+        }
     }
 
     func session(
@@ -64,7 +93,10 @@ final class PhoneConnection: NSObject, ObservableObject, UIApplicationDelegate, 
         } else {
             status = "等待 Apple Watch 測試"
         }
-        DispatchQueue.main.async { self.status = status }
+        DispatchQueue.main.async {
+            self.status = status
+            self.syncSelection()
+        }
     }
 
     func sessionWatchStateDidChange(_ session: WCSession) {

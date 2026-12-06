@@ -8,14 +8,14 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "3"
     CODE_SIGN_STYLE: Automatic
     GENERATE_INFOPLIST_FILE: YES
 targets:
   AppleWatchGPT:
     type: application
     platform: iOS
-    sources: [iPhone]
+    sources: [iPhone, Shared/BuiltinPet.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.georgechen.applewatchgpt
@@ -28,10 +28,11 @@ targets:
   AppleWatchGPTWatch:
     type: application
     platform: watchOS
-    sources: [Watch]
+    sources: [Watch, Shared/BuiltinPet.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.georgechen.applewatchgpt.watchkitapp
+        CODE_SIGN_ENTITLEMENTS: Shared/WatchPetSharing.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: AppleWatchGPT
         INFOPLIST_KEY_WKApplication: YES
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.georgechen.applewatchgpt
@@ -45,9 +46,11 @@ targets:
     sources:
       - path: Complication
         excludes: [Info.plist]
+      - Shared/BuiltinPet.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.georgechen.applewatchgpt.watchkitapp.WatchCheckWidget
+        CODE_SIGN_ENTITLEMENTS: Shared/WatchPetSharing.entitlements
         INFOPLIST_FILE: Complication/Info.plist
         APPLICATION_EXTENSION_API_ONLY: YES
 schemes:

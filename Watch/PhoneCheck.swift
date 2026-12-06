@@ -1,10 +1,14 @@
 import SwiftUI
 import WatchConnectivity
 import WatchKit
+import WidgetKit
 
 final class PhoneCheck: NSObject, ObservableObject, WCSessionDelegate {
     @Published private(set) var status = "鎖定 iPhone 後，在這裡發送測試。"
     @Published private(set) var isChecking = false
+    @Published private(set) var pet = PetSelection.loadShared()
+        ?? PetSelection.decode(UserDefaults.standard.data(forKey: PetSelection.contextKey))
+    @Published private(set) var petSyncError: String?
     private var pending: UUID?
     private var timeout: DispatchWorkItem?
 
@@ -68,6 +72,29 @@ final class PhoneCheck: NSObject, ObservableObject, WCSessionDelegate {
         if let error {
             let reason = error.localizedDescription
             DispatchQueue.main.async { self.status = reason }
+        }
+        if activationState == .activated {
+            self.session(session, didReceiveApplicationContext: session.receivedApplicationContext)
+        }
+    }
+
+    func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
+        guard let selection = PetSelection.decode(applicationContext[PetSelection.contextKey] as? Data) else { return }
+        DispatchQueue.main.async {
+            let isNew = self.pet != selection
+            self.pet = selection
+            if isNew {
+                UserDefaults.standard.set(applicationContext[PetSelection.contextKey], forKey: PetSelection.contextKey)
+            }
+            do {
+                if PetSelection.loadShared() != selection {
+                    try selection.saveShared()
+                    WidgetCenter.shared.reloadTimelines(ofKind: PetSelection.widgetKind)
+                }
+                self.petSyncError = nil
+            } catch {
+                self.petSyncError = error.localizedDescription
+            }
         }
     }
 }

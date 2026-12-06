@@ -10,7 +10,8 @@
 | iPhone 實機 | 0.1 版已安裝並確認程序可執行。 |
 | Apple Watch 實機 | 0.1（建置 2）已安裝並成功啟動於 Apple Watch Series 10。Watch App 與小工具的開發簽署均已包含這支測試手錶。 |
 | 手錶功能 | 已實機確認 Watch App 能收到 iPhone 回覆並輕震。使用者確認建置 2 的手錶錄音回放有聲。握拳啟動、錶面入口和 iPhone 鎖屏連線仍待實測。 |
-| 官方 ChatGPT | 官方 Voice 與內建寵物尚待接入。從手錶連聊兩輪後，在 Mac 官方側欄續問同一則原生聊天的驗收尚未完成。 |
+| 官方內建寵物 | 建置 3 支援在 iPhone 選擇、預覽並保存八隻內建寵物。已確認八張原始圖集可下載、尺寸正確，且裁出的預覽都小於同步上限。手錶 App 與圓形小工具讀取同一份選擇，端對端顯示仍待實測。 |
+| 官方 ChatGPT Voice | 從手錶連聊兩輪後，在 Mac 官方側欄續問同一則原生聊天的驗收尚未完成。 |
 
 ## 安裝與驗證
 
@@ -18,9 +19,12 @@
 2. 開啟 iPhone 驗證 App 一次，再鎖定 iPhone。從錶上點「測試 iPhone 連線」，成功時會收到回覆並輕震一下。這項測試測量兩個 App 是否可以立即交換訊息。
 3. 在手錶點「測試手錶收音」、允許麥克風並說話。點「停止並播放」或等八秒，確認聽見自己的錄音。播放期間會顯示系統選擇的輸出裝置，檔案在測試結束後刪除。
 4. 在現有錶面的相容圓形欄位加入「AppleWatchGPT 驗證」，點一下應開啟手錶 App。要測既有握拳手勢，可在 AssistiveTouch 將該手勢指派給「開啟 AppleWatchGPT」捷徑，確認捷徑可在錶上執行。
+5. 在 iPhone 的 AppleWatchGPT 選一隻寵物。確認 iPhone 顯示預覽、手錶 App 顯示同一隻，再回到錶面查看小工具。重新開啟 iPhone App 可確認上次選擇仍在。圖集來自 OpenAI 的公開素材來源，首次選擇需要連線。 [Codex 內建目錄](https://github.com/openai/codex/blob/main/codex-rs/tui/src/pets/catalog.rs) · [官方素材取得程式](https://github.com/openai/codex/blob/main/codex-rs/tui/src/pets/asset_pack.rs)
 
 ## 原生 ChatGPT 驗收
 
-可先在 iPhone 的「捷徑」確認當前版本是否提供 ChatGPT 語音動作，並檢查它能否顯示在 Apple Watch。iPhone 保持鎖定，從手錶執行該動作，確認輸入及輸出都走手錶。若能完成兩輪與插話，結束後在 Mac 官方 ChatGPT 側欄打開同一則聊天，逐一確認雙方的四則訊息，再在原串打字追問第三句。官方文件說明了 iPhone 上的 Voice 啟動與鎖屏延續，手錶啟動和音訊路由仍需實測。這個 Xcode 專案未把本機錄音送往服務，也沒有載入官方寵物。
+官方文件說明了 iPhone 開始 Voice 與鎖屏延續，以及前往新聊天時自動啟動 Voice。另一個已公開的「Open your dot」捷徑有通話模式，會開啟 ChatGPT 並要求驗證。這些文件還未建立自製 Watch App 在 iPhone 鎖定時啟動官方 Voice 並接管手錶雙向音訊的途徑。 [ChatGPT Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice) · [Open your dot 捷徑](https://learn.chatgpt.com/docs/dots/channels)
+
+裝置驗收會在 iPhone 鎖定時從手錶啟動，確認收音和回覆都走手錶。完成兩輪與插話後，從 Mac 官方 ChatGPT 側欄打開同一則聊天，確認雙方四則訊息，再在原串打字追問第三句。本機錄音只用於播放測試。
 
 修改專案結構後，可用 `xcodegen generate` 依 `project.yml` 更新 Xcode 專案。

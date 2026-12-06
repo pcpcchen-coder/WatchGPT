@@ -15,7 +15,6 @@ struct OpenWatchCheck: AppIntent {
     static let openAppWhenRun = true
 
     @available(watchOS 26.0, *)
-
     static let supportedModes: IntentModes = .foreground(.immediate)
 
     @MainActor
@@ -43,6 +42,22 @@ struct CheckView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 9) {
+                if let pet = phone.pet, let image = pet.image {
+                    VStack(spacing: 2) {
+                        Image(decorative: image, scale: 1)
+                            .resizable()
+                            .interpolation(.none)
+                            .scaledToFit()
+                            .frame(height: 56)
+                        Text(pet.pet.name).font(.caption)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                if let petSyncError = phone.petSyncError {
+                    Text(petSyncError)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
                 Button("測試 iPhone 連線", action: phone.check)
                     .disabled(phone.isChecking)
                 Text(phone.status)
