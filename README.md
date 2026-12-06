@@ -38,4 +38,11 @@
 
 裝置驗收會在 iPhone 鎖定時從手錶啟動，確認收音和回覆都走手錶。完成兩輪與插話後，從 Mac 官方 ChatGPT 側欄打開同一則聊天，確認雙方四則訊息，再在原串打字追問第三句。本機錄音只用於播放測試。
 
+### 其他官方入口（2026-12-06）
+
+- **電話與 Dot**：1-800-ChatGPT 使用美國或加拿大號碼，通話紀錄與來電號碼關聯，文件未提供把通話寫入登入帳號原生聊天的方法。Dot 的 Call 捷徑須開啟並驗證 ChatGPT，通話入口位於 Dot 對話；可驗證的電話號碼整合目前供簡訊和語音留言，文件明確排除電話和 FaceTime。 [1-800-ChatGPT](https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone) · [Dot 通話與簡訊](https://learn.chatgpt.com/docs/dots/channels)
+- **Siri AI**：Apple Watch 的 Siri 對話可透過 iCloud 同步到 Siri；OpenAI 文件說明登入帳號後可保存交給 ChatGPT 的請求，設定裝置列出 iPhone、iPad、Mac。未記載 Apple Watch 能把兩輪即時語音接入同一則 ChatGPT 聊天。 [手錶 Siri 對話](https://support.apple.com/guide/watch/use-the-siri-app-wzgenr1pwbwv/watchos) · [Apple Intelligence 的 ChatGPT 整合](https://help.openai.com/en/articles/10269382-setting-up-chatgpt-with-apple-intelligence)
+- **AIOS 與訂閱登入**：已比對 AIOS `9842db7` 的 `live-route.ts` 和 `codex-responses.ts`。其語音路徑以 Codex 登入取得通話 ID，把逐字稿交給 AIOS 介面；交辦的 Responses 請求設定 `store: false`。AIOS 的實機紀錄有接通與交辦成功，沒有確認原生 ChatGPT 側欄同串。公開 Sign in with ChatGPT 的方案授權範圍不包含原生聊天，開源預覽也不支援音訊輸入。 [訂閱登入權限](https://developers.openai.com/siwc/quickstart) · [預覽限制](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations)
+- **Workspace Agents API**：可用固定的 `conversation_key` 觸發同一個工作區代理對話，回傳 ChatGPT 網址。觸發是非同步的，API 無法讀回代理回覆，無法用來完成這裡的手錶雙向即時語音。 [Workspace Agents API](https://developers.openai.com/workspace-agents/trigger-runs)
+
 修改專案結構後，可用 `xcodegen generate` 依 `project.yml` 更新 Xcode 專案。
