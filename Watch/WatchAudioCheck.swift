@@ -12,7 +12,8 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
     private var recorder: AVAudioRecorder?
     private var player: AVAudioPlayer?
     private var recordingURL: URL?
-    private var startTask: Task<Void, Never>?
+    @Published private var audioTask: Task<Void, Never>?
+    private var playbackRoute = ""
 
     var buttonTitle: String {
         switch phase {
@@ -24,13 +25,17 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
         }
     }
 
-    var isBusy: Bool { phase == .preparing || phase == .finalizing }
+    var isBusy: Bool { audioTask != nil || phase == .finalizing }
 
     func toggle() {
         switch phase {
         case .idle:
+            guard audioTask == nil else { return }
             phase = .preparing
-            startTask = Task { await beginRecording() }
+            audioTask = Task {
+                defer { audioTask = nil }
+                await beginRecording()
+            }
         case .recording:
             phase = .finalizing
             recorder?.stop()
@@ -55,7 +60,7 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
         guard !Task.isCancelled else { return }
         do {
             let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playAndRecord, mode: .voiceChat)
+            try session.setCategory(.record, mode: .default)
             guard try await session.activate(options: []) else {
                 if !Task.isCancelled { finish("無法啟用手錶音訊。") }
                 return
@@ -92,7 +97,11 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
                 finish("錄音失敗。")
                 return
             }
-            play(url)
+            phase = .finalizing
+            audioTask = Task {
+                defer { audioTask = nil }
+                await play(url)
+            }
         }
     }
 
@@ -104,8 +113,24 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
         }
     }
 
-    private func play(_ url: URL) {
+    private func play(_ url: URL) async {
         do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setActive(false)
+            guard try recordingHasSignal(url) else {
+                finish("錄音音量太低。請靠近手錶再說一次。")
+                return
+            }
+            try session.setCategory(.playback, mode: .default, policy: .longFormAudio)
+            let activated = try await session.activate(options: [])
+            guard !Task.isCancelled, recordingURL == url else {
+                try? session.setActive(false)
+                return
+            }
+            guard activated else {
+                finish("手錶沒有可用的音訊輸出。")
+                return
+            }
             let player = try AVAudioPlayer(contentsOf: url)
             player.delegate = self
             guard player.play() else {
@@ -114,24 +139,40 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
             }
             self.player = player
             phase = .playing
-            let outputs = AVAudioSession.sharedInstance().currentRoute.outputs.map(\.portName)
-            status = outputs.isEmpty ? "正在播放手錶錄音。" : "播放輸出：\(outputs.joined(separator: "、"))"
+            let outputs = session.currentRoute.outputs
+            playbackRoute = outputs.map { $0.portType == .builtInSpeaker ? "手錶喇叭" : $0.portName }
+                .joined(separator: "、")
+            status = playbackRoute.isEmpty ? "正在播放手錶錄音。" : "播放輸出：\(playbackRoute)"
         } catch {
-            finish(error.localizedDescription)
+            if !Task.isCancelled { finish(error.localizedDescription) }
         }
+    }
+
+    private func recordingHasSignal(_ url: URL) throws -> Bool {
+        let audio = try AVAudioFile(forReading: url, commonFormat: .pcmFormatFloat32, interleaved: false)
+        guard let samples = AVAudioPCMBuffer(pcmFormat: audio.processingFormat, frameCapacity: 4_096),
+              let channels = samples.floatChannelData else { return false }
+        // This recording is mono. Reject digital silence, while allowing quiet speech to play.
+        while audio.framePosition < audio.length {
+            try audio.read(into: samples)
+            guard samples.frameLength > 0 else { break }
+            let frames = UnsafeBufferPointer(start: channels[0], count: Int(samples.frameLength))
+            if frames.contains(where: { abs($0) > 0.001 }) { return true }
+        }
+        return false
     }
 
     nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         let url = player.url
         Task { @MainActor in
             guard phase == .playing, recordingURL == url else { return }
-            finish(flag ? "錄音播放完畢。確認你能從手錶聽見。" : "播放中斷。")
+            let route = playbackRoute.isEmpty ? "" : "（\(playbackRoute)）"
+            finish(flag ? "錄音播放完畢\(route)。" : "播放中斷\(route)。")
         }
     }
 
     private func finish(_ message: String) {
-        startTask?.cancel()
-        startTask = nil
+        audioTask?.cancel()
         phase = .idle
         recorder?.delegate = nil
         recorder?.stop()
@@ -141,6 +182,7 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
         player = nil
         if let recordingURL { try? FileManager.default.removeItem(at: recordingURL) }
         recordingURL = nil
+        playbackRoute = ""
         try? AVAudioSession.sharedInstance().setActive(false)
         status = message
     }
