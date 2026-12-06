@@ -10,7 +10,7 @@
 | iPhone 實機 | 0.1 版已安裝並確認程序可執行。 |
 | Apple Watch 實機 | 0.1（建置 2）已安裝並成功啟動於 Apple Watch Series 10。Watch App 與小工具的開發簽署均已包含這支測試手錶。 |
 | 手錶功能 | 已實機確認 Watch App 能收到 iPhone 回覆並輕震。使用者確認建置 2 的手錶錄音回放有聲。握拳啟動、錶面入口和 iPhone 鎖屏連線仍待實測。 |
-| 語音往返 | 建置 4 實機確認 iPhone App 在前景時能回傳錄音。建置 5 的往返測試音在 843 毫秒內收到 iPhone 回傳的 36,044 位元組，iPhone App 在背景。App 與手錶控制中心皆顯示手錶喇叭，使用者仍確認只有 iPhone 發聲。手錶實體發聲驗收未通過，待用手錶本機測試音比對。 |
+| 語音往返 | 建置 5 的本機與往返短音均由 Apple Watch 喇叭實際發聲，已由使用者確認。往返短音收到 iPhone 在背景回傳的 36,044 位元組，耗時 843 毫秒。這次有 iPhone App 背景狀態的紀錄，沒有手機當時鎖定狀態的獨立紀錄。 |
 | 官方內建寵物 | 建置 3 已安裝到 iPhone 與 Apple Watch，支援在 iPhone 選擇、預覽並保存八隻內建寵物。已確認八張原始圖集可下載、尺寸正確，且裁出的預覽都小於同步上限。已驗證 Watch App 與圓形小工具的簽署使用相同共享群組，兩端開啟與選擇後的同步顯示仍待實測。 |
 | 官方 ChatGPT Voice | 「Voice Mode」捷徑已同步到 Apple Watch，但官方語音動作在錶上執行失敗並要求改用 iPhone。從手錶連聊兩輪、在 Mac 原生聊天續問第三句的驗收尚未完成。 |
 
@@ -26,7 +26,9 @@
 
 先開啟 iPhone 上的 AppleWatchGPT 一次，按側鍵鎖屏。手錶點「經 iPhone 回放」，說一句話，再點「停止並傳送」。手錶應顯示 iPhone 回傳的位元組數和「iPhone App 在背景」，並從手錶聽到剛才的錄音。App 的背景狀態與 iPhone 是否鎖屏須各自確認。錄音在兩台已配對的裝置之間傳送，iPhone 在記憶體中原樣回覆。
 
-確認聲源時，可先在手錶選「喇叭測試音 → 手錶本機」，再選「喇叭測試音 → 經 iPhone 回傳」。兩次使用同一段程式產生的測試音，無需錄音。畫面顯示的是系統回報的輸出裝置，仍須確認哪個喇叭實際發聲。如果畫面顯示其他裝置，請在手錶控制中心的音訊輸出選單選 Apple Watch。 [Apple 選擇音訊輸出裝置說明](https://support.apple.com/guide/watch/choose-an-audio-destination-apd0110baf0e/watchos)
+手錶 App 的「喇叭測試音」可以測本機播放或經 iPhone 回傳，無需錄音。如果畫面顯示其他輸出裝置，可在手錶控制中心選 Apple Watch。 [Apple 音訊輸出說明](https://support.apple.com/guide/watch/choose-an-audio-destination-apd0110baf0e/watchos)
+
+歷史部署紀錄：建置 4 驗證前景 iPhone 回傳錄音，當次聲源回報為手機。建置 5 的往返短音最終確認從手錶喇叭播放。收到更正前，僅用於聲源比對的建置 6 已安裝到 iPhone，手錶更新逾時；之後停止該版本的部署。
 
 ## 原生 ChatGPT 驗收
 
