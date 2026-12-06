@@ -11,7 +11,7 @@
 | Apple Watch 實機 | 0.1（建置 2）已安裝並成功啟動於 Apple Watch Series 10。Watch App 與小工具的開發簽署均已包含這支測試手錶。 |
 | 手錶功能 | 已實機確認 Watch App 能收到 iPhone 回覆並輕震。使用者確認建置 2 的手錶錄音回放有聲。握拳啟動、錶面入口和 iPhone 鎖屏連線仍待實測。 |
 | 官方內建寵物 | 建置 3 已安裝到 iPhone 與 Apple Watch，支援在 iPhone 選擇、預覽並保存八隻內建寵物。已確認八張原始圖集可下載、尺寸正確，且裁出的預覽都小於同步上限。已驗證 Watch App 與圓形小工具的簽署使用相同共享群組，兩端開啟與選擇後的同步顯示仍待實測。 |
-| 官方 ChatGPT Voice | 從手錶連聊兩輪後，在 Mac 官方側欄續問同一則原生聊天的驗收尚未完成。 |
+| 官方 ChatGPT Voice | 「Voice Mode」捷徑已同步到 Apple Watch，但官方語音動作在錶上執行失敗並要求改用 iPhone。從手錶連聊兩輪、在 Mac 原生聊天續問第三句的驗收尚未完成。 |
 
 ## 安裝與驗證
 
@@ -25,7 +25,7 @@
 
 官方文件說明了 iPhone 開始 Voice 與鎖屏延續，以及前往新聊天時自動啟動 Voice。另一個已公開的「Open your dot」捷徑有通話模式，會開啟 ChatGPT 並要求驗證。這些文件還未建立自製 Watch App 在 iPhone 鎖定時啟動官方 Voice 並接管手錶雙向音訊的途徑。 [ChatGPT Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice) · [Open your dot 捷徑](https://learn.chatgpt.com/docs/dots/channels)
 
-已在實機 iPhone 確認現有「Voice Mode」捷徑包含「與 ChatGPT 語音對話」動作，使用預設模型。起初「顯示在 Apple Watch 上」關閉，iPhone 的 Apple Watch 資料夾也沒有這個捷徑。開啟並儲存後，已確認它出現在該資料夾，開啟時未看到相容性警告。手錶當時因鎖定且錶面顯示 iPhone 斷線，仍待確認手錶端同步、啟動與雙向音訊。 [Apple Watch 捷徑說明](https://support.apple.com/zh-tw/guide/shortcuts/apd5888b0858/ios)
+已在實機 iPhone 確認現有「Voice Mode」捷徑包含「與 ChatGPT 語音對話」動作，使用預設模型。打開捷徑詳細資訊中的「顯示在 Apple Watch 上」後，捷徑出現在 iPhone 的 Apple Watch 資料夾並同步至實機。使用者在 Apple Watch 執行後，系統顯示「無法執行『與 ChatGPT 語音對話』」，並要求改在 iPhone 執行。這次實測未進入語音，也未產生可在 Mac 續問的原生聊天。 [Apple Watch 捷徑說明](https://support.apple.com/zh-tw/guide/shortcuts/apd5888b0858/ios)
 
 裝置驗收會在 iPhone 鎖定時從手錶啟動，確認收音和回覆都走手錶。完成兩輪與插話後，從 Mac 官方 ChatGPT 側欄打開同一則聊天，確認雙方四則訊息，再在原串打字追問第三句。本機錄音只用於播放測試。
 
