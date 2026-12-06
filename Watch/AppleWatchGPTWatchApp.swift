@@ -64,6 +64,11 @@ struct CheckView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Divider()
+                if audio.canStartRoundTrip {
+                    Button("經 iPhone 回放") {
+                        audio.startRoundTrip(using: phone.exchangeAudio)
+                    }
+                }
                 Button(audio.buttonTitle, action: audio.toggle)
                     .disabled(audio.isBusy)
                 Text(audio.status)

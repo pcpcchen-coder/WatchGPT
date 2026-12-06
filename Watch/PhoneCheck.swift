@@ -3,6 +3,19 @@ import WatchConnectivity
 import WatchKit
 import WidgetKit
 
+private enum AudioExchangeError: LocalizedError {
+    case unavailable, tooLarge, timedOut, mismatchedReply
+
+    var errorDescription: String? {
+        switch self {
+        case .unavailable: "iPhone 無法連線。請確認手機在旁，且曾開啟 AppleWatchGPT。"
+        case .tooLarge: "錄音無法傳送。請縮短錄音再試。"
+        case .timedOut: "iPhone 未在 10 秒內回傳音訊。"
+        case .mismatchedReply: "iPhone 回傳的音訊與原錄音不符。"
+        }
+    }
+}
+
 final class PhoneCheck: NSObject, ObservableObject, WCSessionDelegate {
     @Published private(set) var status = "鎖定 iPhone 後，在這裡發送測試。"
     @Published private(set) var isChecking = false
@@ -11,6 +24,7 @@ final class PhoneCheck: NSObject, ObservableObject, WCSessionDelegate {
     @Published private(set) var petSyncError: String?
     private var pending: UUID?
     private var timeout: DispatchWorkItem?
+    private var pendingAudio: UUID?
 
     override init() {
         super.init()
@@ -48,6 +62,48 @@ final class PhoneCheck: NSObject, ObservableObject, WCSessionDelegate {
             let reason = error.localizedDescription
             DispatchQueue.main.async {
                 self?.finish(token, status: reason)
+            }
+        }
+    }
+
+    @MainActor
+    func exchangeAudio(_ audio: Data) async throws -> AudioRoundTrip {
+        guard AudioRoundTrip.accepts(audio) else { throw AudioExchangeError.tooLarge }
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated,
+              WCSession.default.isReachable, pendingAudio == nil else {
+            throw AudioExchangeError.unavailable
+        }
+
+        let token = UUID()
+        pendingAudio = token
+        defer { pendingAudio = nil }
+
+        return try await withCheckedThrowingContinuation { continuation in
+            let timeout = DispatchWorkItem { [weak self] in
+                guard self?.pendingAudio == token else { return }
+                self?.pendingAudio = nil
+                continuation.resume(throwing: AudioExchangeError.timedOut)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 10, execute: timeout)
+
+            WCSession.default.sendMessageData(audio) { [weak self] reply in
+                DispatchQueue.main.async {
+                    guard self?.pendingAudio == token else { return }
+                    self?.pendingAudio = nil
+                    timeout.cancel()
+                    if let response = AudioRoundTrip(reply: reply, matching: audio) {
+                        continuation.resume(returning: response)
+                    } else {
+                        continuation.resume(throwing: AudioExchangeError.mismatchedReply)
+                    }
+                }
+            } errorHandler: { [weak self] error in
+                DispatchQueue.main.async {
+                    guard self?.pendingAudio == token else { return }
+                    self?.pendingAudio = nil
+                    timeout.cancel()
+                    continuation.resume(throwing: error)
+                }
             }
         }
     }

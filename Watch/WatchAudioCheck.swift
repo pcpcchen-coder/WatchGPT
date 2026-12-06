@@ -14,18 +14,27 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
     private var recordingURL: URL?
     @Published private var audioTask: Task<Void, Never>?
     private var playbackRoute = ""
+    private var exchange: ((Data) async throws -> AudioRoundTrip)?
+    private var roundTripDetails: String?
 
     var buttonTitle: String {
         switch phase {
         case .idle: "測試手錶收音"
         case .preparing: "啟用麥克風中…"
-        case .recording: "停止並播放"
+        case .recording: exchange == nil ? "停止並播放" : "停止並傳送"
         case .finalizing: "準備播放中…"
         case .playing: "停止播放"
         }
     }
 
     var isBusy: Bool { audioTask != nil || phase == .finalizing }
+    var canStartRoundTrip: Bool { phase == .idle && !isBusy }
+
+    func startRoundTrip(using exchange: @escaping (Data) async throws -> AudioRoundTrip) {
+        guard canStartRoundTrip else { return }
+        self.exchange = exchange
+        toggle()
+    }
 
     func toggle() {
         switch phase {
@@ -39,7 +48,7 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
         case .recording:
             phase = .finalizing
             recorder?.stop()
-            status = "正在準備播放…"
+            status = exchange == nil ? "正在準備播放…" : "正在準備傳送…"
         case .playing:
             stop()
         case .preparing, .finalizing:
@@ -71,11 +80,13 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
             }
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).m4a")
             recordingURL = url
-            let recorder = try AVAudioRecorder(url: url, settings: [
+            var settings: [String: Any] = [
                 AVFormatIDKey: kAudioFormatMPEG4AAC,
                 AVSampleRateKey: 24_000,
                 AVNumberOfChannelsKey: 1
-            ])
+            ]
+            if exchange != nil { settings[AVEncoderBitRateKey] = 32_000 }
+            let recorder = try AVAudioRecorder(url: url, settings: settings)
             recorder.delegate = self
             guard recorder.record(forDuration: 8) else {
                 finish("無法開始錄音。")
@@ -121,6 +132,23 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
                 finish("錄音音量太低。請靠近手錶再說一次。")
                 return
             }
+            let player: AVAudioPlayer
+            if let exchange {
+                let audio = try Data(contentsOf: url)
+                status = "正在傳送 \(audio.count) 位元組錄音給 iPhone…"
+                let start = ContinuousClock.now
+                let reply = try await exchange(audio)
+                try Task.checkCancellation()
+                let duration = start.duration(to: .now).formatted(.units(
+                    allowed: [.seconds, .milliseconds], width: .abbreviated
+                ))
+                let details = "iPhone 已回傳 \(reply.audio.count) 位元組｜\(duration)\n\(reply.phoneState.label)"
+                roundTripDetails = details
+                status = details
+                player = try AVAudioPlayer(data: reply.audio)
+            } else {
+                player = try AVAudioPlayer(contentsOf: url)
+            }
             try session.setCategory(.playback, mode: .default, policy: .longFormAudio)
             let activated = try await session.activate(options: [])
             guard !Task.isCancelled, recordingURL == url else {
@@ -128,13 +156,12 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
                 return
             }
             guard activated else {
-                finish("手錶沒有可用的音訊輸出。")
+                finish(statusWithRoundTrip("手錶沒有可用的音訊輸出。"))
                 return
             }
-            let player = try AVAudioPlayer(contentsOf: url)
             player.delegate = self
             guard player.play() else {
-                finish("無法播放手錶錄音。")
+                finish(statusWithRoundTrip("無法播放手錶錄音。"))
                 return
             }
             self.player = player
@@ -142,9 +169,10 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
             let outputs = session.currentRoute.outputs
             playbackRoute = outputs.map { $0.portType == .builtInSpeaker ? "手錶喇叭" : $0.portName }
                 .joined(separator: "、")
-            status = playbackRoute.isEmpty ? "正在播放手錶錄音。" : "播放輸出：\(playbackRoute)"
+            let output = playbackRoute.isEmpty ? "正在播放手錶錄音。" : "播放輸出：\(playbackRoute)"
+            status = statusWithRoundTrip(output)
         } catch {
-            if !Task.isCancelled { finish(error.localizedDescription) }
+            if !Task.isCancelled { finish(statusWithRoundTrip(error.localizedDescription)) }
         }
     }
 
@@ -163,12 +191,18 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
     }
 
     nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        let url = player.url
+        let identifier = ObjectIdentifier(player)
         Task { @MainActor in
-            guard phase == .playing, recordingURL == url else { return }
+            guard phase == .playing, let currentPlayer = self.player,
+                  ObjectIdentifier(currentPlayer) == identifier else { return }
             let route = playbackRoute.isEmpty ? "" : "（\(playbackRoute)）"
-            finish(flag ? "錄音播放完畢\(route)。" : "播放中斷\(route)。")
+            finish(statusWithRoundTrip(flag ? "錄音播放完畢\(route)。" : "播放中斷\(route)。"))
         }
+    }
+
+    private func statusWithRoundTrip(_ message: String) -> String {
+        guard let roundTripDetails else { return message }
+        return "\(roundTripDetails)\n\(message)"
     }
 
     private func finish(_ message: String) {
@@ -183,6 +217,8 @@ final class WatchAudioCheck: NSObject, ObservableObject, AVAudioRecorderDelegate
         if let recordingURL { try? FileManager.default.removeItem(at: recordingURL) }
         recordingURL = nil
         playbackRoute = ""
+        exchange = nil
+        roundTripDetails = nil
         try? AVAudioSession.sharedInstance().setActive(false)
         status = message
     }

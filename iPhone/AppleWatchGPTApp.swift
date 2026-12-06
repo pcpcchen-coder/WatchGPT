@@ -26,10 +26,10 @@ private struct PhoneCheckView: View {
                             .foregroundStyle(.secondary)
                         Button("重新同步寵物", action: connection.syncSelection)
                     }
-                    Text("第一次請先開啟這個 App，再鎖定 iPhone，回到手錶點「測試 iPhone 連線」。")
+                    Text("先開啟這個 App，再鎖定 iPhone。在手錶選「經 iPhone 回放」測試。")
                 }
                 Section("官方 ChatGPT") {
-                    Text("這個驗證版支援選擇內建寵物、手錶連線、錄音及播放。正式語音仍待接入。")
+                    Text("語音往返測試會原樣送回手錶的錄音。正式 ChatGPT 語音仍待接入。")
                 }
             }
             .navigationTitle("AppleWatchGPT")
@@ -120,5 +120,27 @@ final class PhoneConnection: NSObject, ObservableObject, UIApplicationDelegate, 
         }
         replyHandler(["probe": token])
         DispatchQueue.main.async { self.status = "已回覆 Apple Watch 的連線測試" }
+    }
+
+    func session(
+        _ session: WCSession,
+        didReceiveMessageData audio: Data,
+        replyHandler: @escaping (Data) -> Void
+    ) {
+        guard AudioRoundTrip.accepts(audio) else {
+            replyHandler(Data())
+            return
+        }
+        DispatchQueue.main.async {
+            let state: AudioRoundTrip.PhoneState
+            switch UIApplication.shared.applicationState {
+            case .active: state = .foreground
+            case .background: state = .background
+            case .inactive: state = .inactive
+            @unknown default: state = .inactive
+            }
+            replyHandler(AudioRoundTrip(audio: audio, phoneState: state).reply)
+            self.status = "已回傳 \(audio.count) 位元組錄音。\(state.label)。"
+        }
     }
 }

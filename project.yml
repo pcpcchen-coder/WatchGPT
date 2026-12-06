@@ -8,14 +8,14 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1"
-    CURRENT_PROJECT_VERSION: "3"
+    CURRENT_PROJECT_VERSION: "4"
     CODE_SIGN_STYLE: Automatic
     GENERATE_INFOPLIST_FILE: YES
 targets:
   AppleWatchGPT:
     type: application
     platform: iOS
-    sources: [iPhone, Shared/BuiltinPet.swift]
+    sources: [iPhone, Shared/BuiltinPet.swift, Shared/AudioRoundTrip.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.georgechen.applewatchgpt
@@ -28,7 +28,7 @@ targets:
   AppleWatchGPTWatch:
     type: application
     platform: watchOS
-    sources: [Watch, Shared/BuiltinPet.swift]
+    sources: [Watch, Shared/BuiltinPet.swift, Shared/AudioRoundTrip.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.georgechen.applewatchgpt.watchkitapp

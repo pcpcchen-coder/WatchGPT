@@ -12,11 +12,13 @@
 		02D746589AE3229E15243379 /* WatchCheckWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3253CE0E4317DA0DBA0CE757 /* WatchCheckWidget.swift */; };
 		0419F4ECEF223204E1DF8458 /* BuiltinPet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A88BD2264E36E816309BD82 /* BuiltinPet.swift */; };
 		24ADF153ADF11D43831D3F68 /* WatchAudioCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161C4796E08DC9198223CC87 /* WatchAudioCheck.swift */; };
+		27BF62B366B60CF2DC9C6E52 /* AudioRoundTrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C8BC7F8AA7949CF5E6C2185 /* AudioRoundTrip.swift */; };
 		322E709EF6C7FF8DFF0E90BE /* BuiltinPet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A88BD2264E36E816309BD82 /* BuiltinPet.swift */; };
 		666D0CADB4BF0545ECE60D45 /* AppleWatchGPTWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 49874DFB415A32B6892900C8 /* AppleWatchGPTWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8EABC2C99473B65369D3B37C /* Complication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2FCAAAE2EA4CD2FD4D3915E7 /* Complication.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA8799BDCE101DF29D47A10F /* AppleWatchGPTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64B43758969582DB812BA759 /* AppleWatchGPTApp.swift */; };
 		B49CC4567766A2047B325499 /* PetPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91ADFA431F54A853601AEC5 /* PetPicker.swift */; };
+		D49597B5431D006C4D06E1BD /* AudioRoundTrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C8BC7F8AA7949CF5E6C2185 /* AudioRoundTrip.swift */; };
 		E599D3F33536E212F73DD7DF /* PhoneCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8816FA4D371540C6ECB4B53E /* PhoneCheck.swift */; };
 /* End PBXBuildFile section */
 
@@ -69,6 +71,7 @@
 		3253CE0E4317DA0DBA0CE757 /* WatchCheckWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCheckWidget.swift; sourceTree = "<group>"; };
 		3F3DE31704F2974CE49E21B5 /* AppleWatchGPT.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AppleWatchGPT.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		49874DFB415A32B6892900C8 /* AppleWatchGPTWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AppleWatchGPTWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C8BC7F8AA7949CF5E6C2185 /* AudioRoundTrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRoundTrip.swift; sourceTree = "<group>"; };
 		64B43758969582DB812BA759 /* AppleWatchGPTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleWatchGPTApp.swift; sourceTree = "<group>"; };
 		8816FA4D371540C6ECB4B53E /* PhoneCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCheck.swift; sourceTree = "<group>"; };
 		8E6CE6240E38A9C084C7FDA4 /* AppleWatchGPTWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleWatchGPTWatchApp.swift; sourceTree = "<group>"; };
@@ -119,6 +122,7 @@
 		D10CAF5132D93F5AC888278A /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				5C8BC7F8AA7949CF5E6C2185 /* AudioRoundTrip.swift */,
 				1A88BD2264E36E816309BD82 /* BuiltinPet.swift */,
 			);
 			path = Shared;
@@ -246,6 +250,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				01DA1E5B9A917D0E8D83CB60 /* AppleWatchGPTWatchApp.swift in Sources */,
+				27BF62B366B60CF2DC9C6E52 /* AudioRoundTrip.swift in Sources */,
 				0295A0D8FA2582D097798690 /* BuiltinPet.swift in Sources */,
 				E599D3F33536E212F73DD7DF /* PhoneCheck.swift in Sources */,
 				24ADF153ADF11D43831D3F68 /* WatchAudioCheck.swift in Sources */,
@@ -257,6 +262,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA8799BDCE101DF29D47A10F /* AppleWatchGPTApp.swift in Sources */,
+				D49597B5431D006C4D06E1BD /* AudioRoundTrip.swift in Sources */,
 				0419F4ECEF223204E1DF8458 /* BuiltinPet.swift in Sources */,
 				B49CC4567766A2047B325499 /* PetPicker.swift in Sources */,
 			);
@@ -381,7 +387,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -484,7 +490,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
