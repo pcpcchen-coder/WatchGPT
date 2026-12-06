@@ -1,0 +1,65 @@
+name: AppleWatchGPT
+options:
+  bundleIdPrefix: com.georgechen
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  AppleWatchGPT:
+    type: application
+    platform: iOS
+    sources: [iPhone]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.georgechen.applewatchgpt
+        INFOPLIST_KEY_CFBundleDisplayName: AppleWatchGPT
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+    dependencies:
+      - target: AppleWatchGPTWatch
+        embed: true
+  AppleWatchGPTWatch:
+    type: application
+    platform: watchOS
+    sources: [Watch]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.georgechen.applewatchgpt.watchkitapp
+        INFOPLIST_KEY_CFBundleDisplayName: AppleWatchGPT
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.georgechen.applewatchgpt
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: 在手錶錄製短音訊以驗證收音與播放。
+    dependencies:
+      - target: Complication
+        embed: true
+  Complication:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: Complication
+        excludes: [Info.plist]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.georgechen.applewatchgpt.watchkitapp.WatchCheckWidget
+        INFOPLIST_FILE: Complication/Info.plist
+        APPLICATION_EXTENSION_API_ONLY: YES
+schemes:
+  AppleWatchGPT:
+    build:
+      targets:
+        AppleWatchGPT: all
+    run:
+      config: Debug
+  AppleWatchGPTWatch:
+    build:
+      targets:
+        AppleWatchGPTWatch: all
+    run:
+      config: Debug

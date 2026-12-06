@@ -1,0 +1,66 @@
+import AppIntents
+import SwiftUI
+
+@main
+struct AppleWatchGPTWatchApp: App {
+    var body: some Scene {
+        WindowGroup {
+            CheckView()
+        }
+    }
+}
+
+struct OpenWatchCheck: AppIntent {
+    static let title: LocalizedStringResource = "開啟 AppleWatchGPT"
+    static let openAppWhenRun = true
+
+    @available(watchOS 26.0, *)
+
+    static let supportedModes: IntentModes = .foreground(.immediate)
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        .result()
+    }
+}
+
+struct AppleWatchGPTShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: OpenWatchCheck(),
+            phrases: ["開啟 \(.applicationName)"],
+            shortTitle: "開啟 AppleWatchGPT",
+            systemImageName: "waveform"
+        )
+    }
+}
+
+struct CheckView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @StateObject private var phone = PhoneCheck()
+    @StateObject private var audio = WatchAudioCheck()
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 9) {
+                Button("測試 iPhone 連線", action: phone.check)
+                    .disabled(phone.isChecking)
+                Text(phone.status)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Divider()
+                Button(audio.buttonTitle, action: audio.toggle)
+                    .disabled(audio.isBusy)
+                Text(audio.status)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("驗證")
+        .onChange(of: scenePhase) {
+            if scenePhase == .background {
+                audio.stop()
+            }
+        }
+    }
+}

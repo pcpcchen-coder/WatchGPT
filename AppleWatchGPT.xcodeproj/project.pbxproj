@@ -1,0 +1,530 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01DA1E5B9A917D0E8D83CB60 /* AppleWatchGPTWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E6CE6240E38A9C084C7FDA4 /* AppleWatchGPTWatchApp.swift */; };
+		02D746589AE3229E15243379 /* WatchCheckWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3253CE0E4317DA0DBA0CE757 /* WatchCheckWidget.swift */; };
+		24ADF153ADF11D43831D3F68 /* WatchAudioCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161C4796E08DC9198223CC87 /* WatchAudioCheck.swift */; };
+		666D0CADB4BF0545ECE60D45 /* AppleWatchGPTWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 49874DFB415A32B6892900C8 /* AppleWatchGPTWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8EABC2C99473B65369D3B37C /* Complication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2FCAAAE2EA4CD2FD4D3915E7 /* Complication.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AA8799BDCE101DF29D47A10F /* AppleWatchGPTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64B43758969582DB812BA759 /* AppleWatchGPTApp.swift */; };
+		E599D3F33536E212F73DD7DF /* PhoneCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8816FA4D371540C6ECB4B53E /* PhoneCheck.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5921B032E7A03DB6F6A82B0B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BA01EF17C91189662221DCB6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 83336A52B6B8E9BCD8EFAEC9;
+			remoteInfo = Complication;
+		};
+		D4CD74B1FD4E1B330C7539D7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BA01EF17C91189662221DCB6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AEEE0323751225B206CB829B;
+			remoteInfo = AppleWatchGPTWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0F9BC4EAA99A7714288EF5C5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8EABC2C99473B65369D3B37C /* Complication.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		17C23FE92188566DC5E69F75 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				666D0CADB4BF0545ECE60D45 /* AppleWatchGPTWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		161C4796E08DC9198223CC87 /* WatchAudioCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchAudioCheck.swift; sourceTree = "<group>"; };
+		2FCAAAE2EA4CD2FD4D3915E7 /* Complication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Complication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3253CE0E4317DA0DBA0CE757 /* WatchCheckWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCheckWidget.swift; sourceTree = "<group>"; };
+		3F3DE31704F2974CE49E21B5 /* AppleWatchGPT.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AppleWatchGPT.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		49874DFB415A32B6892900C8 /* AppleWatchGPTWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AppleWatchGPTWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		64B43758969582DB812BA759 /* AppleWatchGPTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleWatchGPTApp.swift; sourceTree = "<group>"; };
+		8816FA4D371540C6ECB4B53E /* PhoneCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCheck.swift; sourceTree = "<group>"; };
+		8E6CE6240E38A9C084C7FDA4 /* AppleWatchGPTWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleWatchGPTWatchApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0A5C9197940009A21743DCD5 = {
+			isa = PBXGroup;
+			children = (
+				FB6E58DE5A341C48C0B539B7 /* Complication */,
+				4EE67681159084EDDDF2E1E2 /* iPhone */,
+				339DA6DE63214A53A7C473C5 /* Watch */,
+				6568E26CD824F7552D140560 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		339DA6DE63214A53A7C473C5 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				8E6CE6240E38A9C084C7FDA4 /* AppleWatchGPTWatchApp.swift */,
+				8816FA4D371540C6ECB4B53E /* PhoneCheck.swift */,
+				161C4796E08DC9198223CC87 /* WatchAudioCheck.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		4EE67681159084EDDDF2E1E2 /* iPhone */ = {
+			isa = PBXGroup;
+			children = (
+				64B43758969582DB812BA759 /* AppleWatchGPTApp.swift */,
+			);
+			path = iPhone;
+			sourceTree = "<group>";
+		};
+		6568E26CD824F7552D140560 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3F3DE31704F2974CE49E21B5 /* AppleWatchGPT.app */,
+				49874DFB415A32B6892900C8 /* AppleWatchGPTWatch.app */,
+				2FCAAAE2EA4CD2FD4D3915E7 /* Complication.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FB6E58DE5A341C48C0B539B7 /* Complication */ = {
+			isa = PBXGroup;
+			children = (
+				3253CE0E4317DA0DBA0CE757 /* WatchCheckWidget.swift */,
+			);
+			path = Complication;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6A139BD0692854A14880B293 /* AppleWatchGPT */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98DA9FA44DFB7E73356AB3AF /* Build configuration list for PBXNativeTarget "AppleWatchGPT" */;
+			buildPhases = (
+				C17C498AD8B6A15A9568DF4D /* Sources */,
+				17C23FE92188566DC5E69F75 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				859F51C6B4BAF1CD4D21736B /* PBXTargetDependency */,
+			);
+			name = AppleWatchGPT;
+			packageProductDependencies = (
+			);
+			productName = AppleWatchGPT;
+			productReference = 3F3DE31704F2974CE49E21B5 /* AppleWatchGPT.app */;
+			productType = "com.apple.product-type.application";
+		};
+		83336A52B6B8E9BCD8EFAEC9 /* Complication */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2723278329CBB34C32DBC520 /* Build configuration list for PBXNativeTarget "Complication" */;
+			buildPhases = (
+				108DFA7031EB6E0B358C3E44 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Complication;
+			packageProductDependencies = (
+			);
+			productName = Complication;
+			productReference = 2FCAAAE2EA4CD2FD4D3915E7 /* Complication.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		AEEE0323751225B206CB829B /* AppleWatchGPTWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD835EF839C849B8125D2A36 /* Build configuration list for PBXNativeTarget "AppleWatchGPTWatch" */;
+			buildPhases = (
+				83A92E7D6A22DDDA0E4F0A1F /* Sources */,
+				0F9BC4EAA99A7714288EF5C5 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				ADF55B756045BC1E70089D6F /* PBXTargetDependency */,
+			);
+			name = AppleWatchGPTWatch;
+			packageProductDependencies = (
+			);
+			productName = AppleWatchGPTWatch;
+			productReference = 49874DFB415A32B6892900C8 /* AppleWatchGPTWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BA01EF17C91189662221DCB6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					6A139BD0692854A14880B293 = {
+						ProvisioningStyle = Automatic;
+					};
+					83336A52B6B8E9BCD8EFAEC9 = {
+						ProvisioningStyle = Automatic;
+					};
+					AEEE0323751225B206CB829B = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 1E38696BB90898921596D188 /* Build configuration list for PBXProject "AppleWatchGPT" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0A5C9197940009A21743DCD5;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6568E26CD824F7552D140560 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6A139BD0692854A14880B293 /* AppleWatchGPT */,
+				AEEE0323751225B206CB829B /* AppleWatchGPTWatch */,
+				83336A52B6B8E9BCD8EFAEC9 /* Complication */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		108DFA7031EB6E0B358C3E44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02D746589AE3229E15243379 /* WatchCheckWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		83A92E7D6A22DDDA0E4F0A1F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01DA1E5B9A917D0E8D83CB60 /* AppleWatchGPTWatchApp.swift in Sources */,
+				E599D3F33536E212F73DD7DF /* PhoneCheck.swift in Sources */,
+				24ADF153ADF11D43831D3F68 /* WatchAudioCheck.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C17C498AD8B6A15A9568DF4D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA8799BDCE101DF29D47A10F /* AppleWatchGPTApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		859F51C6B4BAF1CD4D21736B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AEEE0323751225B206CB829B /* AppleWatchGPTWatch */;
+			targetProxy = D4CD74B1FD4E1B330C7539D7 /* PBXContainerItemProxy */;
+		};
+		ADF55B756045BC1E70089D6F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 83336A52B6B8E9BCD8EFAEC9 /* Complication */;
+			targetProxy = 5921B032E7A03DB6F6A82B0B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1976881716B1AAC1C4D30970 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = AppleWatchGPT;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.georgechen.applewatchgpt;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		42DEC1C484EC587602EF461E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = AppleWatchGPT;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "在手錶錄製短音訊以驗證收音與播放。";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.georgechen.applewatchgpt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.georgechen.applewatchgpt.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		531BEE3D08B7FCCE3CECC32D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = AppleWatchGPT;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "在手錶錄製短音訊以驗證收音與播放。";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.georgechen.applewatchgpt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.georgechen.applewatchgpt.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		744FB99210A14B0D5648B263 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = AppleWatchGPT;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.georgechen.applewatchgpt;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		86C612559189D5A1396E776A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		ABD3F7C80D31765726373F94 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = Complication/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.georgechen.applewatchgpt.watchkitapp.WatchCheckWidget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		B0B3BE6A33180BBB1391D6F2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = Complication/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.georgechen.applewatchgpt.watchkitapp.WatchCheckWidget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		DB4D2B8FF629D4F7F53199E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1E38696BB90898921596D188 /* Build configuration list for PBXProject "AppleWatchGPT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				86C612559189D5A1396E776A /* Debug */,
+				DB4D2B8FF629D4F7F53199E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2723278329CBB34C32DBC520 /* Build configuration list for PBXNativeTarget "Complication" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0B3BE6A33180BBB1391D6F2 /* Debug */,
+				ABD3F7C80D31765726373F94 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		98DA9FA44DFB7E73356AB3AF /* Build configuration list for PBXNativeTarget "AppleWatchGPT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1976881716B1AAC1C4D30970 /* Debug */,
+				744FB99210A14B0D5648B263 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DD835EF839C849B8125D2A36 /* Build configuration list for PBXNativeTarget "AppleWatchGPTWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				42DEC1C484EC587602EF461E /* Debug */,
+				531BEE3D08B7FCCE3CECC32D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BA01EF17C91189662221DCB6 /* Project object */;
+}
